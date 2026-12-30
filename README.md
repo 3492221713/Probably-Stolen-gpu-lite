@@ -1,4 +1,4 @@
-# GPU性能优化（yufilp.gpu_lite）
+﻿# GPU性能优化（yufilp.gpu_lite）
 
 《深空当铺：可能是偷的》（Probably Stolen）的性能优化模组。目前存在的性能优化模组主要以优化物品或逻辑为主，而本模组专注于 GPU 渲染开销：在游戏“选项 → 显示”中提供三个互不影响的开关，分别用于关闭后处理（PostProcessLayer）、关闭描边系统（EPOOutline.Outliner）和关闭相机 HDR，以降低 GPU 渲染负担。
 
@@ -21,16 +21,6 @@
 | 关闭描边（Outliner） | 禁用所有 `EPOOutline.Outliner` 组件 | 交互对象的描边提示消失 |
 | 关闭 HDR | 将场景中所有相机的 `allowHDR` 设为关闭 | HDR 亮度与色彩表现变化 |
 
-## 兼容性
-
-- 模组 ID：`yufilp.gpu_lite`
-- 显示名称：GPU性能优化
-- 作者：yufilp
-- 模组版本：1.0.0
-- 目标游戏版本：1.0.2.2
-- 权限声明：无（`<Capabilities />` 为空）
-- 前置依赖：无
-
 ## 安装
 
 1. 关闭游戏。
@@ -41,13 +31,9 @@
 <游戏目录>\Mods\yufilp.gpu_lite\GpuLite.dll
 ```
 
+或直接在steam创意工坊订阅本模组
+
 3. 启动游戏，在主菜单的模组菜单中启用“GPU性能优化”，然后按提示重启游戏。
-
-Steam 版常见游戏目录：
-
-```text
-D:\Steam\steamapps\common\Probably Stolen\Mods\
-```
 
 ## 使用
 
@@ -63,34 +49,12 @@ D:\Steam\steamapps\common\Probably Stolen\Mods\
 - 本模组只禁用 `PostProcessLayer` 组件，不修改 `Post-Process-Volume` 资产本身。
 - 关闭描边只会禁用 `Outliner` 组件，不会删除 `Outlinable` 目标或改变描边对象。
 - 关闭 HDR 会影响当前场景中的所有相机，包括未激活的相机。
-- 本模组不处理店内灰尘粒子、背景走动人群或顾客待机浮动；这些属于 `yufilp.disable_shop_effects` 模组，两个模组可以同时使用。
 - 如果游戏在运行中动态创建了新的相机或相关组件，且当前没有触发任何场景事件，可能需要切换一次开关，或等待下一次场景事件后生效。
-- 关闭后处理、描边或 HDR 会改变画面观感，这属于预期效果。
+- 关闭后处理、描边或 HDR 会改变极少画面观感，这属于预期效果。
 
 ## 卸载
 
 在主菜单禁用该模组，或删除 `Mods\yufilp.gpu_lite` 文件夹，然后重启游戏即可。开关状态会保留在 `PlayerPrefs` 中，但不会再被使用；重新安装后开关状态会继续保留。
-
-## 从源码构建
-
-源码位于 `src/` 目录，使用工作区 `1.txt` 提供的 C# 编译器构建：
-
-```powershell
-$csc     = 'D:\Program Files\nuget\tools\Microsoft.Net.Compilers.Toolset.5.12.0\tasks\net472\csc.exe'
-$managed = '<游戏目录>\Probably Stolen_Data\Managed'
-$root    = '<本文件夹>'
-& $csc -nologo -noconfig -nostdlib+ -target:library -langversion:7.3 -optimize+ `
-  -out:"$root\GpuLite.dll" `
-  -r:"$managed\mscorlib.dll" `
-  -r:"$managed\netstandard.dll" `
-  -r:"$managed\System.dll" `
-  -r:"$managed\System.Core.dll" `
-  -r:"$managed\Assembly-CSharp.dll" `
-  -r:"$managed\Assembly-CSharp-firstpass.dll" `
-  -r:"$managed\UnityEngine.CoreModule.dll" `
-  -r:"$managed\Unity.Postprocessing.Runtime.dll" `
-  "$root\src\ModEntry.cs" "$root\src\AssemblyInfo.cs"
-```
 
 ## 文件结构
 
