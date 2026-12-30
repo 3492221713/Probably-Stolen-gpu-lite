@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Manifest>
   <ID>yufilp.gpu_lite</ID>
-  <Name>GPU精简模式</Name>
+  <Name>GPU性能优化</Name>
   <Author>yufilp</Author>
   <ModVersion>1.0.0</ModVersion>
   <Description>在游戏选项中提供三个独立开关，用于关闭后处理、关闭描边系统 Outliner、关闭 HDR，以降低 GPU 渲染负担。</Description>

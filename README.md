@@ -1,4 +1,4 @@
-# GPU精简模式（yufilp.gpu_lite）
+# GPU性能优化（yufilp.gpu_lite）
 
 《深空当铺：可能是偷的》（Probably Stolen）的性能优化模组。目前存在的性能优化模组主要以优化物品或逻辑为主，而本模组专注于 GPU 渲染开销：在游戏“选项 → 显示”中提供三个互不影响的开关，分别用于关闭后处理（PostProcessLayer）、关闭描边系统（EPOOutline.Outliner）和关闭相机 HDR，以降低 GPU 渲染负担。
 
@@ -24,7 +24,7 @@
 ## 兼容性
 
 - 模组 ID：`yufilp.gpu_lite`
-- 显示名称：GPU精简模式
+- 显示名称：GPU性能优化
 - 作者：yufilp
 - 模组版本：1.0.0
 - 目标游戏版本：1.0.2.2
@@ -41,7 +41,7 @@
 <游戏目录>\Mods\yufilp.gpu_lite\GpuLite.dll
 ```
 
-3. 启动游戏，在主菜单的模组菜单中启用“GPU精简模式”，然后按提示重启游戏。
+3. 启动游戏，在主菜单的模组菜单中启用“GPU性能优化”，然后按提示重启游戏。
 
 Steam 版常见游戏目录：
 
